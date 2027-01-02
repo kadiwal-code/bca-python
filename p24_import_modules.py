@@ -1,6 +1,8 @@
 import math
-from statistics import mean
-
-marks = [70, 80, 90]
-print("Square root of 81:", math.sqrt(81))
-print("Mean marks:", mean(marks))
+print("Square root of 25:", math.sqrt(25))
+marks = [80, 90, 70]
+total = 0
+for mark in marks:
+    total = total + mark
+mean = total / len(marks)
+print("Mean marks:", mean)

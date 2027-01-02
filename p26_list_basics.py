@@ -1,9 +1,12 @@
-subjects = ["Python", "DBMS", "Math", "English"]
-
+subjects = ["Python", "Database", "English"]
 print("Full list:", subjects)
 print("First:", subjects[0])
 print("Last:", subjects[-1])
-print("Middle:", subjects[1:3])
-
+print("First two:", subjects[0:2])
 subjects[2] = "Statistics"
-print("After update:", subjects)
+print("Updated:", subjects)
+subjects.append("Operating System")
+print("After append:", subjects)
+subjects.remove("Database")
+print("After remove:", subjects)
+print("Length:", len(subjects))

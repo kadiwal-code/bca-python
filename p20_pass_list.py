@@ -1,7 +1,7 @@
-def display(items):
-    for position, item in enumerate(items, start=1):
-        print(f"{position}. {item}")
-
-
+def show_items(items):
+    position = 1
+    for item in items:
+        print(str(position) + ".", item)
+        position = position + 1
 subjects = ["Python", "Database", "Statistics"]
-display(subjects)
+show_items(subjects)

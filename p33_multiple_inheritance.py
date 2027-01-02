@@ -1,17 +1,13 @@
-class Writer:
-    def write(self):
-        print("Writing notes.")
-
-
-class Speaker:
-    def speak(self):
-        print("Explaining the notes.")
-
-
-class Presenter(Writer, Speaker):
-    pass
-
-
-presenter = Presenter()
-presenter.write()
-presenter.speak()
+class Father:
+    def show_father(self):
+        print("Father: Ramesh")
+class Mother:
+    def show_mother(self):
+        print("Mother: Sita")
+class Child(Father, Mother):
+    def show_child(self):
+        print("Child: Asha")
+child = Child()
+child.show_father()
+child.show_mother()
+child.show_child()

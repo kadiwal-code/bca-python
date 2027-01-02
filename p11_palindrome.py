@@ -1,12 +1,11 @@
 number = int(input("Enter an integer: "))
-remaining = number
+original = number
 reverse = 0
-
-while remaining > 0:
-    reverse = reverse * 10 + remaining % 10
-    remaining //= 10
-
-if number >= 0 and number == reverse:
+while number > 0:
+    digit = number % 10
+    reverse = reverse * 10 + digit
+    number = number // 10
+if original == reverse:
     print("Palindrome number")
 else:
     print("Not a palindrome number")

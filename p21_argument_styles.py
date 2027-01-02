@@ -1,7 +1,5 @@
-def profile(name, course="BCA"):
-    print(f"{name} studies {course}.")
-
-
-profile("Asha", "BCA")
-profile(course="BSc", name="Dev")
-profile("Mira")
+def show_student(name, course="BCA"):
+    print(name, "studies", course + ".")
+show_student("Asha", "BCA")
+show_student(course="BCA", name="Rahul")
+show_student("Meera")

@@ -1,8 +1,7 @@
 from array import array
-
 original = array("i", [10, 20, 30])
-copied = array(original.typecode, original)
-copied.append(40)
-
+copied = array("i")
+for value in original:
+    copied.append(value)
 print("Original:", original.tolist())
-print("Copy:", copied.tolist())
+print("Copied:", copied.tolist())

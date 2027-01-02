@@ -1,10 +1,9 @@
-student = ("Asha", 101, 84)
-single_score = (84,)
-
+student = ("Asha", 101, 88)
 print("Tuple:", student)
-print("First item:", student[0])
-print("Last two:", student[1:])
+print("First:", student[0])
+name = student[0]
+roll = student[1]
+marks = student[2]
+print(name, roll, marks)
+single_score = (90,)
 print("Single-item tuple:", single_score)
-
-name, roll_no, marks = student
-print(f"{name} | Roll {roll_no} | Marks {marks}")

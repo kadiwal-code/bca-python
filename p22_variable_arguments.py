@@ -1,12 +1,10 @@
-def total_score(*scores):
-    return sum(scores)
-
-
+def add_numbers(*numbers):
+    total = 0
+    for number in numbers:
+        total = total + number
+    return total
 def show_details(**details):
-    for key, value in details.items():
-        print(f"{key}: {value}")
-
-
-print("Two scores:", total_score(20, 30))
-print("Three scores:", total_score(20, 30, 40))
+    for key in details:
+        print(key + ":", details[key])
+print("Sum:", add_numbers(10, 20, 30))
 show_details(name="Asha", course="BCA")

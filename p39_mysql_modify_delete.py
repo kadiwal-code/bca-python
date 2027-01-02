@@ -1,39 +1,19 @@
-from mysql.connector import Error
 from lab_db import open_db, show_all
-
-
-def main():
-    update_roll = int(input("Roll no. to update: "))
-    marks = int(input("New marks (0-100): "))
-    delete_roll = int(input("Roll no. to delete: "))
-
-    if not 0 <= marks <= 100:
-        print("Marks must be between 0 and 100.")
-        return
-
-    with open_db() as db, db.cursor() as cursor:
-        cursor.execute(
-            "UPDATE students SET marks = %s "
-            "WHERE roll_no = %s",
-            (marks, update_roll),
-        )
-        updated = cursor.rowcount
-
-        cursor.execute(
-            "DELETE FROM students WHERE roll_no = %s",
-            (delete_roll,),
-        )
-        deleted = cursor.rowcount
-        db.commit()
-
-        print(f"Rows changed: {updated}")
-        print(f"Rows deleted: {deleted}")
-        show_all(cursor)
-
-
 try:
-    main()
-except ValueError:
-    print("Use integer inputs.")
-except Error as error:
-    print(f"MySQL error: {error}")
+    db = open_db()
+    cursor = db.cursor()
+    roll = int(input("Roll number to update: "))
+    marks = int(input("New marks: "))
+    cursor.execute("UPDATE students SET marks = %s WHERE roll = %s", (marks, roll))
+    db.commit()
+    print("Rows updated:", cursor.rowcount)
+    show_all(cursor)
+    roll = int(input("Roll number to delete: "))
+    cursor.execute("DELETE FROM students WHERE roll = %s", (roll,))
+    db.commit()
+    print("Rows deleted:", cursor.rowcount)
+    show_all(cursor)
+    cursor.close()
+    db.close()
+except Exception as error:
+    print("MySQL error:", error)

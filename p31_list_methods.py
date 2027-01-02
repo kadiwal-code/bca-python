@@ -1,30 +1,16 @@
-items = [7, 2, 5, 2, 9, 1, 4]
-print("Start:", items)
-
-items.append(8)
-print("append(8):", items)
-
-items.insert(1, 6)
-print("insert(1, 6):", items)
-
-saved = items.copy()
-print("copy():", saved)
-
-items.extend([10, 11])
-print("extend([10, 11]):", items)
-print("count(2):", items.count(2))
-
-items.remove(2)
-print("remove(2):", items)
-
-removed = items.pop()
-print("pop():", removed)
-
-items.sort()
-print("sort():", items)
-
-items.reverse()
-print("reverse():", items)
-
-items.clear()
-print("clear():", items)
+numbers = [10, 20, 30]
+numbers.append(40)
+numbers.insert(1, 15)
+numbers.extend([50, 60])
+numbers.remove(20)
+print("Removed by pop:", numbers.pop())
+print("Index of 30:", numbers.index(30))
+print("Count of 40:", numbers.count(40))
+numbers.sort()
+print("Sorted:", numbers)
+numbers.reverse()
+print("Reversed:", numbers)
+copied = numbers.copy()
+print("Copy:", copied)
+numbers.clear()
+print("After clear:", numbers)

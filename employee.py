@@ -1,26 +1,6 @@
-from decimal import (
-    Decimal, ROUND_HALF_UP,
-)
-
-
-def money(amount):
-    return amount.quantize(
-        Decimal("0.01"),
-        rounding=ROUND_HALF_UP,
-    )
-
-
-def DA(basic):
-    return money(basic * Decimal("0.10"))
-
-
-def HRA(basic):
-    return money(basic * Decimal("0.20"))
-
-
-def PF(basic):
-    return money(basic * Decimal("0.12"))
-
-
-def ITAX(gross):
-    return money(gross * Decimal("0.05"))
+def calculate_salary(basic):
+    da = basic * 10 / 100
+    hra = basic * 5 / 100
+    pf = basic * 12 / 100
+    net = basic + da + hra - pf
+    return da, hra, pf, net

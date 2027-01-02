@@ -1,21 +1,12 @@
-from math import isqrt
-
-
-def is_prime(number):
-    if number < 2:
-        return False
-    for divisor in range(2, isqrt(number) + 1):
+count = 0
+number = 2
+while count < 10:
+    prime = True
+    for divisor in range(2, number):
         if number % divisor == 0:
-            return False
-    return True
-
-
-primes = []
-candidate = 2
-
-while len(primes) < 10:
-    if is_prime(candidate):
-        primes.append(candidate)
-    candidate += 1
-
-print(*primes)
+            prime = False
+    if prime:
+        print(number, end=" ")
+        count = count + 1
+    number = number + 1
+print()

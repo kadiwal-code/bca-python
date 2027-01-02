@@ -1,12 +1,11 @@
 try:
-    numerator = int(input("Numerator: "))
-    denominator = int(input("Denominator: "))
-    result = numerator / denominator
+    number = int(input("Enter an integer: "))
+    divisor = int(input("Enter a divisor: "))
+    result = number / divisor
+    print("Result:", result)
 except ValueError:
-    print("Enter valid integers.")
+    print("Please enter whole numbers only.")
 except ZeroDivisionError:
     print("Cannot divide by zero.")
-else:
-    print(f"Result: {result:.2f}")
 finally:
     print("Program finished.")

@@ -1,9 +1,8 @@
 number = int(input("Enter an integer: "))
-remaining = abs(number)
+number = abs(number)
 total = 0
-
-while remaining > 0:
-    total += remaining % 10
-    remaining //= 10
-
-print("Sum of digits:", total)
+while number > 0:
+    digit = number % 10
+    total = total + digit
+    number = number // 10
+print("Sum of digits =", total)

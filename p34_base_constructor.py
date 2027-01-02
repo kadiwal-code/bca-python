@@ -1,22 +1,15 @@
 class Person:
     def __init__(self, name):
         self.name = name
-
-
-class StudentWithSuper(Person):
-    def __init__(self, name, course):
-        super().__init__(name)
-        self.course = course
-
-
-class StudentDirect(Person):
-    def __init__(self, name, course):
+class Address:
+    def __init__(self, city):
+        self.city = city
+class Student(Person, Address):
+    def __init__(self, name, city, course):
         Person.__init__(self, name)
+        Address.__init__(self, city)
         self.course = course
-
-
-first = StudentWithSuper("Asha", "BCA")
-second = StudentDirect("Dev", "BCA")
-
-print(f"Using super(): {first.name}, {first.course}")
-print(f"Using direct call: {second.name}, {second.course}")
+    def show(self):
+        print(self.name, "from", self.city, "studies", self.course)
+student = Student("Asha", "Ahmedabad", "BCA")
+student.show()

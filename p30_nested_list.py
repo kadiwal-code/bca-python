@@ -1,10 +1,3 @@
-matrix = [
-    [1, 2, 3],
-    [4, 5, 6],
-    [7, 8, 9],
-]
-
-for row in matrix:
-    print(*row)
-
-print("Second row, third item:", matrix[1][2])
+students = [["Asha", 88], ["Rahul", 92], ["Meera", 85]]
+for student in students:
+    print(student[0], "-", student[1])

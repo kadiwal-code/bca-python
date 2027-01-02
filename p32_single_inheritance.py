@@ -1,13 +1,14 @@
 class Person:
-    def greet(self):
-        print("Hello from Person.")
-
-
+    def __init__(self, name):
+        self.name = name
+    def show_name(self):
+        print("Name:", self.name)
 class Student(Person):
-    def study(self):
-        print("Student is studying Python.")
-
-
-student = Student()
-student.greet()
-student.study()
+    def __init__(self, name, course):
+        Person.__init__(self, name)
+        self.course = course
+    def show_course(self):
+        print("Course:", self.course)
+student = Student("Asha", "BCA")
+student.show_name()
+student.show_course()
